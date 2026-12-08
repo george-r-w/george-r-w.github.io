@@ -18,6 +18,8 @@ You are updating my personal github.io portfolio in this folder.
 
 **Rules for each featured project card:** title, a one-line meta (years · role · status), one-sentence problem, an amber "Impact" block with concrete numbers, "How it was built" inside `<details>`, tags, links. Internal work has no links; don't add placeholder links to it.
 
+**Caching:** after changing `style.css` or `site.js`, bump the `?v=N` on their links in `index.html`.
+
 **Quality bar:** semantic HTML, keyboard-accessible, readable on a phone, good contrast. Check the page in the browser preview after every change.
 
 **My task for this session:** <describe the change, e.g. "add the QML review paper once it's on arXiv", "fill in my LinkedIn and GitHub links", "add a project page for the reserve cession work">
