@@ -14,28 +14,3 @@ if (!calm && typed) {
   const tick = () => { typed.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, 45); };
   setTimeout(tick, 400);
 }
-
-// project filters + "show more"
-const LIMIT = 6;
-const cards = [...document.querySelectorAll('#project-grid .project')];
-const buttons = [...document.querySelectorAll('.filters button')];
-const more = document.getElementById('show-more');
-let filter = 'all';
-let expanded = false;
-
-function render() {
-  const matches = cards.filter(c => filter === 'all' || c.dataset.tags.split(' ').includes(filter));
-  cards.forEach(c => { c.hidden = true; });
-  matches.forEach((c, i) => { c.hidden = !expanded && i >= LIMIT; });
-  more.hidden = matches.length <= LIMIT;
-  more.textContent = expanded ? 'Show less' : `Show more (${matches.length - LIMIT})`;
-}
-
-buttons.forEach(b => b.addEventListener('click', () => {
-  filter = b.dataset.filter;
-  buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  expanded = false;
-  render();
-}));
-more.addEventListener('click', () => { expanded = !expanded; render(); });
-render();
