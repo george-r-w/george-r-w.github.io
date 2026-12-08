@@ -11,7 +11,7 @@ You are updating my personal github.io portfolio in this folder.
 **Audience:** hiring managers for research-engineer and quantum/optimisation roles. They skim. Lead with what I built and its measurable impact, then papers as evidence.
 
 **Files:**
-- `index.html`: one page. Floating pill nav; left sidebar (GitHub avatar, contact, CV button, skill chips, education); main column (hero with typewriter tagline, See projects / Download CV buttons and round icon links, then the 4 main projects in a 2x2 grid, each with an image/demo `.media` slot on top, then publications & talks, experience timeline). Keep it to the 4 main projects; other work stays in `info.md`.
+- `index.html`: one page. Floating pill nav; left sidebar (GitHub avatar, contact, CV button, skill chips, education); main column (hero with typewriter tagline, See projects / Download CV buttons and round icon links, then the 4 main projects in a 2x2 grid, each with an image/demo `.media` slot on top, then an Other projects section (the embedded WEF demo), then publications & talks, experience timeline). Keep Projects to the 4 main ones; other work stays in `info.md`. My C++ is basic: the C++ branch & bound was built by a consultant, never present C++ as my skill.
 - `style.css`: the "engineering" look. Dark background, Source Serif 4 (free Publico Headline stand-in) for the name and section titles, monospace labels, muted royal-red accent (`--accent` for text, `--accent-fill` for filled buttons), amber for the Impact blocks (`--metric`). Keep these variables. No frameworks or build step.
 - `site.js`: Vanta waves background (three.js + Vanta from CDN), typewriter tagline. Respect reduced motion.
 - `info.md` is source material only: never link to it or publish its SOURCE MAP comment.
