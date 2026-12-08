@@ -127,3 +127,5 @@ details ul { color: var(--muted); }
 .timeline ul { color: var(--muted); margin: 0; padding-left: 1.1rem; }
 
 .foot { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--muted); font-size: .9rem; }
+.project.full { grid-column: 1 / -1; }
+.project.full .media { aspect-ratio: 16 / 9; }
