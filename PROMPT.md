@@ -12,7 +12,7 @@ You are updating my personal github.io portfolio in this folder.
 
 **Files:**
 - `index.html`: one page. Floating pill nav; left sidebar (GitHub avatar, contact, CV button, skill chips, education); main column (hero with typewriter tagline, headline metrics, filterable project grid, publications & talks, experience timeline).
-- `style.css`: the "engineering" look. Dark background, monospace labels, teal accent (`--accent`), amber for metrics (`--metric`). Keep these variables. No frameworks or build step.
+- `style.css`: the "engineering" look. Dark background, monospace labels, royal-red accent (`--accent` for text, `--accent-fill` for filled buttons), amber for metrics (`--metric`). Keep these variables. No frameworks or build step.
 - `site.js`: Vanta waves background (three.js + Vanta from CDN), typewriter, project filters, "Show more" (first 6 cards). Each project card's `data-tags` drives the filters: quantum, or, ml, tooling, community. Respect reduced motion.
 - `info.md` is source material only: never link to it or publish its SOURCE MAP comment.
 
