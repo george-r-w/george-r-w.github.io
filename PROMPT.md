@@ -11,9 +11,9 @@ You are updating my personal github.io portfolio in this folder.
 **Audience:** hiring managers for research-engineer and quantum/optimisation roles. They skim. Lead with what I built and its measurable impact, then papers as evidence.
 
 **Files:**
-- `index.html`: one page. Floating pill nav; left sidebar (GitHub avatar, contact, CV button, skill chips, education); main column (hero with typewriter tagline, headline metrics, filterable project grid, publications & talks, experience timeline).
-- `style.css`: the "engineering" look. Dark background, Source Serif 4 (free Publico Headline stand-in) for the name and section titles, monospace labels, muted royal-red accent (`--accent` for text, `--accent-fill` for filled buttons), amber for metrics (`--metric`). Keep these variables. No frameworks or build step.
-- `site.js`: Vanta waves background (three.js + Vanta from CDN), typewriter, project filters, "Show more" (first 6 cards). Each project card's `data-tags` drives the filters: quantum, or, ml, tooling, community. Respect reduced motion.
+- `index.html`: one page. Floating pill nav; left sidebar (GitHub avatar, contact, CV button, skill chips, education); main column (hero with typewriter tagline, See projects / Download CV buttons and round icon links, then the 4 main projects in a 2x2 grid, each with an image/demo `.media` slot on top, then publications & talks, experience timeline). Keep it to the 4 main projects; other work stays in `info.md`.
+- `style.css`: the "engineering" look. Dark background, Source Serif 4 (free Publico Headline stand-in) for the name and section titles, monospace labels, muted royal-red accent (`--accent` for text, `--accent-fill` for filled buttons), amber for the Impact blocks (`--metric`). Keep these variables. No frameworks or build step.
+- `site.js`: Vanta waves background (three.js + Vanta from CDN), typewriter tagline. Respect reduced motion.
 - `info.md` is source material only: never link to it or publish its SOURCE MAP comment.
 
 **Rules for each featured project card:** title, a one-line meta (years · role · status), one-sentence problem, an amber "Impact" block with concrete numbers, "How it was built" inside `<details>`, tags, links. Internal work has no links; don't add placeholder links to it.
