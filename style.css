@@ -55,7 +55,8 @@ img.avatar { display: block; }
 .plain li { padding: .3rem 0; }
 .plain span { display: block; font-size: .85rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; padding: 0; margin: 0; }
-.chips li { font-size: .78rem; padding: .15rem .55rem; border-radius: 999px; background: rgba(94, 234, 212, .08); border: 1px solid rgba(94, 234, 212, .25); }
+.chips img { width: 14px; height: 14px; flex: none; }
+.chips li { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; padding: .15rem .55rem; border-radius: 999px; background: rgba(94, 234, 212, .08); border: 1px solid rgba(94, 234, 212, .25); }
 
 /* buttons */
 .btn { display: inline-block; font-size: .9rem; text-decoration: none; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--panel); cursor: pointer; font-family: inherit; }
