@@ -9,220 +9,313 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div id="bg" aria-hidden="true"></div>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#">george<span>.</span>woodman</a>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#work">work</a></li>
-        <li><a href="#code">code</a></li>
-        <li><a href="#writing">writing &amp; talks</a></li>
-        <li><a href="#skills">skills</a></li>
-        <li><a href="#contact">contact</a></li>
+<nav class="pill" aria-label="Main">
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#writing">Publications</a>
+  <a href="#experience">Experience</a>
+  <a href="#stack">Stack</a>
+</nav>
+
+<div class="layout">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="side" aria-label="Profile details">
+    <img class="avatar" src="https://github.com/george-r-w.png?size=400" alt="George Woodman" width="180" height="180">
+
+    <div class="card">
+      <h2>Contact</h2>
+      <ul class="plain">
+        <li><a href="https://www.linkedin.com/in/george-woodman-621b7b150/">LinkedIn</a></li>
+        <li><a href="https://github.com/george-r-w">GitHub</a></li>
+        <li><a href="https://arxiv.org/abs/2504.16530">arXiv</a></li>
       </ul>
-    </nav>
-  </div>
-</header>
-
-<main id="main" class="wrap">
-
-  <section class="hero" aria-labelledby="hero-title">
-    <p class="eyebrow">// research scientist · quantum computing lead @ AXA · since 2019</p>
-    <h1 id="hero-title">I build optimisers for hard insurance problems, and test honestly whether quantum helps.</h1>
-    <p class="lede">I solve reinsurance and reserve-cession problems with classical metaheuristics, exact methods and quantum or hybrid algorithms, and benchmark every approach against strong classical baselines. I ship optimisers in Python and C++, publish the results, and supervise interns in quantum machine learning.</p>
-    <div class="cta">
-      <a class="btn primary" href="#work">See featured work</a>
-      <a class="btn" href="https://arxiv.org/abs/2504.16530">arXiv:2504.16530</a>
-      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn primary block" href="assets/docs/George_Woodman_CV.pdf">Download CV</a>
     </div>
-  </section>
 
-  <div class="metrics" role="list" aria-label="Headline results">
-    <div class="metric" role="listitem"><b>135×</b><span>faster actuarial model after an R→Python port, verified by 51 regression tests</span></div>
-    <div class="metric" role="listitem"><b>107×</b><span>smaller catastrophe event set via an attachment-probability filter</span></div>
-    <div class="metric" role="listitem"><b>~80/s</b><span>objective evaluations with caching, vs &gt;1 minute each directly</span></div>
-    <div class="metric" role="listitem"><b>60</b><span>students in an EPFL quantum hackathon where I authored a challenge</span></div>
-  </div>
-
-  <section id="work" aria-labelledby="work-title">
-    <h2 id="work-title">Featured work</h2>
-
-    <article class="project">
-      <h3>Reinsurance optimisation: from quantum annealing to quantum branch &amp; bound</h3>
-      <p class="meta">2022–2026 · first author, project lead · with Accenture and the Amazon Quantum Solutions Lab</p>
-      <p class="problem">Choosing catastrophe excess-of-loss layers (attachments, limits, peril groupings, reinstatements) to maximise expected profit within tail-risk limits. The space is combinatorial, and each candidate is scored against tens of thousands of simulated catastrophe years.</p>
-      <div class="impact">
-        <span class="label">Impact</span>
-        <ul>
-          <li>Built a Markov-chain simulated-annealing optimiser that finds near-optimal structures in under 200 steps.</li>
-          <li>Cut the event set 107× and reached ~80 objective evaluations a second, against over a minute each before.</li>
-          <li>Showed with a C++ exact branch &amp; bound and resource estimates that quantum B&amp;B gives no practical speedup on projected hardware.</li>
-          <li>Became a World Economic Forum case study, with a public interactive demo.</li>
-        </ul>
-      </div>
-      <details>
-        <summary>How it was built</summary>
-        <ul>
-          <li>2022–24: reformulated a simplified version as MILP/MIQP, then QUBO; solved with exhaustive search, SA, D-Wave hybrid and Advantage annealers, and Qiskit. Annealing gave no guaranteed speedup, and QUBO conversion was a bottleneck at scale.</li>
-          <li>2024–26: designed problem-specific move sets for the full problem; built a C++ branch &amp; bound with an iterative profit/risk bound as an exact reference; used it to estimate fault-tolerant resources for Montanaro-style quantum B&amp;B.</li>
-        </ul>
-      </details>
-      <p class="why">An end-to-end, honest test of quantum advantage on a real insurance problem, which also produced a classical optimiser that is useful on its own.</p>
-      <ul class="tags"><li>QUBO</li><li>D-Wave Ocean</li><li>Qiskit</li><li>SA/MCMC</li><li>branch &amp; bound</li><li>resource estimation</li><li>Python</li><li>C++</li></ul>
-      <p class="links">
-        <a href="https://arxiv.org/abs/2504.16530">arXiv paper</a>
-        <a href="https://axa-rev-research.github.io/quantum_reinsurance_demo_front_end/">WEF demo</a>
-        <a href="https://qce.quantum.ieee.org/2025/wp-content/uploads/sites/12/2025/08/QCE25_WKS32_Agenda_Workshop_Quantum_algorithms_for_financial_applications.pdf">IEEE QCE25 talk</a>
-      </p>
-    </article>
-
-    <article class="project">
-      <h3>Multi-objective reserve cession optimisation</h3>
-      <p class="meta">2026 · lead, sole developer · internal</p>
-      <p class="problem">Choosing a cession share per line of business when ceding runoff reserves, trading internal rate of return against volatility and solvency capital. The existing R model was too slow to explore the trade-off.</p>
-      <div class="impact">
-        <span class="label">Impact</span>
-        <ul>
-          <li>135× faster end to end than the original R code.</li>
-          <li>Output matches the R model across all 51 regression tests.</li>
-          <li>Turned a one-scenario actuarial model into a tested tool that maps the full profit/capital Pareto front.</li>
-        </ul>
-      </div>
-      <details>
-        <summary>How it was built</summary>
-        <ul>
-          <li>Ported the R model to Python, kept faithful with regression tests against R output.</li>
-          <li>Vectorised and JIT-compiled with Numba.</li>
-          <li>Wrapped in an NSGA-II search over 124 cession rates, with a dashboard to explore the Pareto front.</li>
-        </ul>
-      </details>
-      <ul class="tags"><li>NSGA-II</li><li>pymoo</li><li>NumPy/SciPy</li><li>Numba</li><li>pytest</li><li>R→Python</li></ul>
-    </article>
-
-    <article class="project">
-      <h3>Rydberg-atom quantum reservoir computing for insurance time series</h3>
-      <p class="meta">2026 · supervisor and co-author (EPFL MSc intern Nathaniel Pacey, first author) · QTML 2026 poster</p>
-      <p class="problem">Insurance-type time series are short, sparse and shock-driven: deep models overfit, and trainable quantum circuits hit barren plateaus.</p>
-      <div class="impact">
-        <span class="label">Result so far</span>
-        <ul>
-          <li>In preliminary simulations, small Rydberg reservoirs beat a tuned echo-state network on test R². Final numbers and hardware runs are in progress.</li>
-        </ul>
-      </div>
-      <details>
-        <summary>How it was built</summary>
-        <ul>
-          <li>Analog Rydberg-atom Hamiltonian as the reservoir, inputs encoded via drive and detuning, tuned near the regular-to-chaotic transition; only a ridge readout is trained.</li>
-          <li>Simulated in QuTiP and mapped to QuEra Aquila via Amazon Braket.</li>
-          <li>Baselines: tuned ESN, ARIMA, ETS and persistence, on NARMA and UK STATS19 road-safety counts.</li>
-        </ul>
-      </details>
-      <ul class="tags"><li>QRC</li><li>QuTiP</li><li>Amazon Braket</li><li>QuEra Aquila</li><li>ESN/ARIMA baselines</li></ul>
-    </article>
-
-    <article class="project">
-      <h3>EPFL Quantum Hackathon 2026: AXA × Quobly challenge</h3>
-      <p class="meta">2026 · challenge author, mentor, judge · public</p>
-      <p class="problem">Students rarely see industrial optimisation problems, and insurers rarely see new gate-based quantum algorithms.</p>
-      <div class="impact">
-        <span class="label">Impact</span>
-        <ul>
-          <li>About 60 students in 18 teams across 3 challenges; 6 teams submitted to the AXA challenge.</li>
-          <li>Teams formulated insurance problems as QUBOs, solved them with gate-based algorithms and benchmarked against classical solvers.</li>
-          <li>Methods included multi-angle, XY-mixer and warm-start QAOA, Meta-VQE and neural quantum states. XY-mixer QAOA now feeds my own work.</li>
-        </ul>
-      </div>
-      <ul class="tags"><li>QUBO</li><li>QAOA</li><li>VQE</li><li>Qiskit</li><li>qBraid</li></ul>
-      <p class="links"><a href="https://github.com/axa-rev-research/2026-EPFL-QHackathon">Challenge repo</a></p>
-    </article>
-
-    <article class="project">
-      <h3>Quantum readiness for insurance: EIOPA talk and KPMG white paper</h3>
-      <p class="meta">2026 · speaker; contributor and interviewee · public</p>
-      <p class="problem">Insurers and regulators need a sober view of what quantum computing can and cannot do, and when.</p>
-      <div class="impact">
-        <span class="label">Impact</span>
-        <ul>
-          <li>EIOPA Digital Finance Week talk, "Quantum Computing in Insurance: Are We Ready?": a 2027/2030 readiness timeline and lessons from a programme running since 2019.</li>
-          <li>Contributor and interviewee for KPMG's insurance white paper: roadmap, misconceptions, reinsurance as the flagship use case, and a proposed insurer–regulator consortium.</li>
-        </ul>
-      </div>
-      <ul class="tags"><li>strategy</li><li>PQC</li><li>quantum optimisation</li><li>QML</li></ul>
-      <p class="links"><a href="https://assets.kpmg.com/content/dam/kpmgsites/ch/pdf/insurance-insights-2026-quantum-computing.pdf.coredownload.inline.pdf">KPMG white paper</a></p>
-    </article>
-  </section>
-
-  <section id="code" aria-labelledby="code-title">
-    <h2 id="code-title">More engineering</h2>
-    <ul class="list">
-      <li><strong><a href="https://axa-rev-research.github.io/quantum_reinsurance_demo_front_end/">Interactive reinsurance demo</a></strong> <span class="yr">2024–2026 · lead developer · public</span>
-        <span class="sub">Angular 17 app: pick which risks to cede and compare against a precomputed quantum result. Built for the WEF case study. Angular · NgRx · d3</span></li>
-      <li><strong>Reinsurance tower optimiser</strong> <span class="yr">2026 · sole author · internal</span>
-        <span class="sub">Python package for multi-tower structures with layers, reinstatements and quota share. SA, parallel tempering, greedy and random search on Numba kernels, with a pre-registered 25-seed benchmark and permutation test.</span></li>
-      <li><strong>QAOA vs classical benchmark harness</strong> <span class="yr">2025–2026 · sole author</span>
-        <span class="sub">MaxCut via QAOA (statevector, MPS, CPLEX warm start), Goemans-Williamson, SA and exact MILP; runs logged to SQLite keyed by Weisfeiler-Lehman graph hashes. Plus a TSP formulations notebook.</span></li>
-      <li><strong>QAOA for insurance problems</strong> <span class="yr">2026 · sole author · in progress</span>
-        <span class="sub">QUBO → Ising → Dicke-subspace QAOA with an XY-ring mixer on a custom NumPy simulator, for XOL sub-layer selection and fraud-investigator allocation.</span></li>
-      <li><strong>Knapsack solver collection</strong> <span class="yr">2025 · sole author</span>
-        <span class="sub">Greedy, DP, B&amp;B, LP, GA, SA, QAOA and simulated quantum annealing behind one comparison script.</span></li>
-      <li><strong>Tensor-network regressor</strong> <span class="yr">2026 · sole author</span>
-        <span class="sub">PyTorch matrix-product-state regressor vs LightGBM on California Housing, with interpretability plots.</span></li>
-    </ul>
-  </section>
-
-  <section id="writing" aria-labelledby="writing-title">
-    <h2 id="writing-title">Writing &amp; talks</h2>
-    <div class="cols">
-      <div>
-        <h4>Papers &amp; white papers</h4>
-        <ul class="list">
-          <li><a href="https://arxiv.org/abs/2504.16530">Modern Computational Methods in Reinsurance Optimization: From Simulated Annealing to Quantum Branch &amp; Bound</a> <span class="yr">2025 · arXiv · first author</span></li>
-          <li><a href="https://reports.weforum.org/docs/WEF_Embracing_the_Quantum_Economy_2024.pdf">WEF, <em>Embracing the Quantum Economy</em></a> <span class="yr">2024 · reinsurance case study</span></li>
-          <li><a href="https://assets.kpmg.com/content/dam/kpmgsites/ch/pdf/insurance-insights-2026-quantum-computing.pdf.coredownload.inline.pdf">KPMG, quantum computing for insurance</a> <span class="yr">2026 · contributor</span></li>
-          <li>Rydberg-atom quantum reservoir computing <span class="yr">2026 · QTML poster · co-author</span></li>
-          <li>Quantum machine learning: a critical review <span class="yr">2026 · in preparation · co-author</span></li>
-          <li>Research notes on quantum amplitude estimation for reserving (2023) and quantum security (2024) <span class="yr">internal</span></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Talks</h4>
-        <ul class="list">
-          <li>IEEE Quantum Week (QCE25): reinsurance optimisation &amp; quantum B&amp;B <span class="yr">2025</span></li>
-          <li>EIOPA Digital Finance Week: "Quantum Computing in Insurance: Are We Ready?" <span class="yr">2026</span></li>
-          <li>EPFL Q-Hackathon: sponsor introduction and challenge preview <span class="yr">2026</span></li>
-          <li>"Optimisation with a Quantum Computer: Beyond the Hype" <span class="yr">2024 · internal</span></li>
-          <li>Quantum computing awareness series for risk and security committees <span class="yr">2020–2026 · internal</span></li>
-        </ul>
-        <h4 style="margin-top:2rem">Mentoring</h4>
-        <ul class="list">
-          <li>Industry supervisor for EPFL MSc and other interns in quantum ML; designed a 6-month internship programme from literature review to business case.</li>
-        </ul>
-      </div>
+    <div class="card" id="stack">
+      <h2>Stack &amp; skills</h2>
+      <h3>Quantum</h3>
+      <ul class="chips"><li>Qiskit</li><li>D-Wave Ocean</li><li>pyqubo</li><li>Amazon Braket</li><li>QuEra Aquila</li><li>QuTiP</li><li>qBraid</li></ul>
+      <h3>Quantum methods</h3>
+      <ul class="chips"><li>QUBO/Ising</li><li>QAOA</li><li>Amplitude estimation</li><li>Quantum B&amp;B</li><li>Reservoir computing</li><li>Quantum kernels</li></ul>
+      <h3>Classical OR</h3>
+      <ul class="chips"><li>MILP/MIQP</li><li>Branch &amp; bound</li><li>Simulated annealing</li><li>Parallel tempering</li><li>MCMC</li><li>NSGA-II</li><li>SDP</li><li>DP</li></ul>
+      <h3>Solvers</h3>
+      <ul class="chips"><li>Gurobi</li><li>CPLEX</li><li>OR-Tools</li><li>PuLP</li><li>python-mip</li><li>cvxpy</li><li>cvxopt</li></ul>
+      <h3>Engineering</h3>
+      <ul class="chips"><li>Python</li><li>NumPy/SciPy</li><li>pandas</li><li>Numba</li><li>scikit-learn</li><li>C++</li><li>Julia</li><li>PyTorch</li><li>SQL</li><li>Matlab</li><li>Bash</li><li>Angular</li><li>SQLAlchemy</li><li>pytest</li><li>Git</li></ul>
+      <h3>Cloud &amp; data</h3>
+      <ul class="chips"><li>AWS SageMaker</li><li>EC2</li><li>S3</li><li>Batch</li><li>Lambda</li><li>ECS/ECR</li><li>Glue</li><li>Docker</li><li>Power BI</li></ul>
+      <h3>Domain</h3>
+      <ul class="chips"><li>Cat XOL reinsurance</li><li>Reserve cession</li><li>TVaR, AEP/OEP</li><li>Solvency capital</li><li>Time series</li></ul>
     </div>
-  </section>
 
-  <section id="skills" aria-labelledby="skills-title">
-    <h2 id="skills-title">Skills &amp; tools</h2>
-    <dl class="skills">
-      <dt>quantum</dt><dd>Qiskit, D-Wave Ocean, pyqubo, Amazon Braket (QuEra Aquila), QuTiP, qBraid; QUBO/Ising, QAOA, amplitude estimation, quantum B&amp;B resource estimation, reservoir computing, quantum kernels</dd>
-      <dt>classical OR</dt><dd>MILP/MIQP, branch &amp; bound, simulated annealing, parallel tempering, MCMC, NSGA-II, Goemans-Williamson SDP, dynamic programming</dd>
-      <dt>solvers</dt><dd>Gurobi, CPLEX/docplex, PuLP, python-mip, cvxpy</dd>
-      <dt>engineering</dt><dd>Python (NumPy, SciPy, pandas, Numba), C++ (CMake), Julia, PyTorch, Angular, SQLite/SQLAlchemy/HDF5, pytest, Docker, Flask</dd>
-      <dt>domain</dt><dd>Catastrophe XOL reinsurance, reserve cession, TVaR and AEP/OEP, solvency capital, time-series baselines (ESN, ARIMA, ETS)</dd>
-    </dl>
-  </section>
-</main>
+    <div class="card" id="education">
+      <h2>Education</h2>
+      <ul class="plain">
+        <li><strong>MPhys Engineering Physics, 2:1</strong><span class="muted">Heriot-Watt University, Edinburgh · 2013–2018</span><span class="muted">Dissertation: "Predicting the Stock Market with Anderson Localization Methods"</span></li>
+        <li><strong>Advanced Highers: Physics, Chemistry, Mathematics</strong><span class="muted">Lochaber High School, Fort William · 2007–2013</span></li>
+      </ul>
+    </div>
+  </aside>
 
-<footer id="contact">
-  <div class="wrap">
-    <p class="links">
-      <a href="https://www.linkedin.com/in/george-woodman-621b7b150/">LinkedIn</a>
-      <a href="https://github.com/george-r-w">GitHub</a>
-      <a href="https://arxiv.org/abs/2504.16530">arXiv</a>
-    </p>
-    <p>© 2026 George Woodman. Static site, hosted on GitHub Pages.</p>
-  </div>
-</footer>
+  <!-- ===== Main column ===== -->
+  <main id="main" class="content">
+
+    <header class="hero" id="about">
+      <h1>George Woodman</h1>
+      <p class="type" aria-label="Research scientist. Quantum computing lead. Optimisation engineer."><span id="typed" aria-hidden="true">Research scientist. Quantum computing lead. Optimisation engineer.</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="lede">I build optimisers for hard insurance problems, such as reinsurance programme design and reserve cession, and test honestly whether quantum helps. I use classical metaheuristics, exact methods and quantum or hybrid algorithms, benchmark every approach against strong classical baselines, ship the code in Python and C++, and publish the results.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/george-woodman-621b7b150/">LinkedIn</a>
+        <a class="btn" href="https://github.com/george-r-w">GitHub</a>
+      </div>
+    </header>
+
+    <div class="metrics" role="list" aria-label="Headline results">
+      <div class="metric" role="listitem"><b>8-figure</b><span>cost improvements from reinsurance optimisation across 3 insurance entities</span></div>
+      <div class="metric" role="listitem"><b>135×</b><span>faster actuarial model after an R→Python port, verified by 51 regression tests</span></div>
+      <div class="metric" role="listitem"><b>107×</b><span>smaller catastrophe event set via an attachment-probability filter</span></div>
+      <div class="metric" role="listitem"><b>~80/s</b><span>objective evaluations with caching, vs &gt;1 minute each directly</span></div>
+    </div>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="sec">Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" aria-pressed="false" data-filter="quantum">Quantum</button>
+        <button type="button" aria-pressed="false" data-filter="or">Optimisation</button>
+        <button type="button" aria-pressed="false" data-filter="ml">Machine learning</button>
+        <button type="button" aria-pressed="false" data-filter="tooling">Tooling</button>
+        <button type="button" aria-pressed="false" data-filter="community">Community</button>
+      </div>
+
+      <div class="grid" id="project-grid">
+
+        <article class="project wide" data-tags="quantum or">
+          <!-- thumbnails: swap each .thumb div for <img class="thumb" src="assets/img/NAME.png" alt="..."> -->
+          <div class="thumb" aria-hidden="true">QUBO → SA → B&amp;B</div>
+          <h3>Reinsurance optimisation: from quantum annealing to quantum branch &amp; bound</h3>
+          <p class="badges"><span class="badge">First author</span><span class="badge">2022–2026</span><span class="badge">With Accenture &amp; Amazon Quantum Solutions Lab</span></p>
+          <p>Choosing catastrophe excess-of-loss layers to maximise expected profit within tail-risk limits, scoring every candidate against tens of thousands of simulated catastrophe years.</p>
+          <div class="impact">
+            <span class="label">Impact</span>
+            <ul>
+              <li>Markov-chain SA optimiser finds near-optimal structures in under 200 steps.</li>
+              <li>Event set cut 107×; ~80 objective evaluations a second, against over a minute each before.</li>
+              <li>C++ exact branch &amp; bound and resource estimates show quantum B&amp;B gives no practical speedup on projected hardware.</li>
+              <li>Became a World Economic Forum case study with a public interactive demo.</li>
+            </ul>
+          </div>
+          <details>
+            <summary>How it was built</summary>
+            <ul>
+              <li>2022–24: reformulated a simplified version as MILP/MIQP, then QUBO; solved with exhaustive search, SA, D-Wave hybrid and Advantage annealers, and Qiskit. Annealing gave no guaranteed speedup, and QUBO conversion was a bottleneck at scale.</li>
+              <li>2024–26: problem-specific SA move sets for the full problem; a C++ branch &amp; bound with an iterative profit/risk bound as exact reference; fault-tolerant resource estimates for Montanaro-style quantum B&amp;B.</li>
+            </ul>
+          </details>
+          <ul class="tags"><li>QUBO</li><li>D-Wave</li><li>Qiskit</li><li>SA/MCMC</li><li>B&amp;B</li><li>Python</li><li>C++</li></ul>
+          <p class="links"><a href="https://arxiv.org/abs/2504.16530">arXiv paper</a><a href="https://axa-rev-research.github.io/quantum_reinsurance_demo_front_end/">WEF demo</a><a href="https://qce.quantum.ieee.org/2025/wp-content/uploads/sites/12/2025/08/QCE25_WKS32_Agenda_Workshop_Quantum_algorithms_for_financial_applications.pdf">IEEE QCE25 talk</a></p>
+        </article>
+
+        <article class="project" data-tags="or tooling">
+          <div class="thumb" aria-hidden="true">NSGA-II · Pareto front</div>
+          <h3>Multi-objective reserve cession optimisation</h3>
+          <p class="badges"><span class="badge">Sole developer</span><span class="badge">2026</span><span class="badge">Internal</span></p>
+          <p>Choosing a cession share per line of business, trading internal rate of return against volatility and solvency capital. The R model was too slow to explore the trade-off.</p>
+          <div class="impact">
+            <span class="label">Impact</span>
+            <ul>
+              <li>135× faster end to end than the original R code.</li>
+              <li>Matches the R model across all 51 regression tests.</li>
+              <li>Maps the full profit/capital Pareto front instead of one scenario at a time.</li>
+            </ul>
+          </div>
+          <details>
+            <summary>How it was built</summary>
+            <ul><li>R→Python port with regression tests, vectorised and JIT-compiled with Numba, wrapped in NSGA-II over 124 cession rates, plus a Pareto-front dashboard.</li></ul>
+          </details>
+          <ul class="tags"><li>NSGA-II</li><li>pymoo</li><li>Numba</li><li>pytest</li></ul>
+        </article>
+
+        <article class="project" data-tags="quantum ml">
+          <div class="thumb" aria-hidden="true">Rydberg reservoir</div>
+          <h3>Rydberg-atom quantum reservoir computing for insurance time series</h3>
+          <p class="badges"><span class="badge">Supervisor &amp; co-author</span><span class="badge">2026</span><span class="badge">QTML 2026 poster</span></p>
+          <p>Short, sparse, shock-driven series where deep models overfit and trainable quantum circuits hit barren plateaus. Led by EPFL MSc intern Nathaniel Pacey.</p>
+          <div class="impact">
+            <span class="label">Result so far</span>
+            <ul><li>In preliminary simulations, small Rydberg reservoirs beat a tuned echo-state network on test R². Final numbers and hardware runs are in progress.</li></ul>
+          </div>
+          <details>
+            <summary>How it was built</summary>
+            <ul><li>Analog Rydberg Hamiltonian reservoir with drive/detuning encoding, tuned near the regular-to-chaotic transition, with only a ridge readout trained. Simulated in QuTiP, mapped to QuEra Aquila via Amazon Braket; baselines ESN, ARIMA, ETS, persistence on NARMA and UK STATS19.</li></ul>
+          </details>
+          <ul class="tags"><li>QuTiP</li><li>Braket</li><li>QuEra Aquila</li><li>ESN/ARIMA</li></ul>
+        </article>
+
+        <article class="project" data-tags="quantum community">
+          <div class="thumb" aria-hidden="true">EPFL × AXA × Quobly</div>
+          <h3>EPFL Quantum Hackathon 2026: AXA × Quobly challenge</h3>
+          <p class="badges"><span class="badge">Challenge author, mentor, judge</span><span class="badge">2026</span><span class="badge">Public</span></p>
+          <p>Teams formulated insurance optimisation problems as QUBOs, solved them with gate-based algorithms and benchmarked against classical solvers.</p>
+          <div class="impact">
+            <span class="label">Impact</span>
+            <ul>
+              <li>About 60 students in 18 teams; 6 teams submitted to the AXA challenge.</li>
+              <li>Methods included XY-mixer and warm-start QAOA, Meta-VQE and neural quantum states.</li>
+            </ul>
+          </div>
+          <ul class="tags"><li>QAOA</li><li>VQE</li><li>Qiskit</li><li>qBraid</li></ul>
+          <p class="links"><a href="https://github.com/axa-rev-research/2026-EPFL-QHackathon">Challenge repo</a></p>
+        </article>
+
+        <article class="project" data-tags="quantum community">
+          <div class="thumb" aria-hidden="true">EIOPA · KPMG</div>
+          <h3>Quantum readiness for insurance: EIOPA talk and KPMG white paper</h3>
+          <p class="badges"><span class="badge">Speaker &amp; contributor</span><span class="badge">2026</span><span class="badge">Public</span></p>
+          <p>A sober view for insurers and regulators of what quantum computing can and cannot do, and when.</p>
+          <div class="impact">
+            <span class="label">Impact</span>
+            <ul>
+              <li>EIOPA Digital Finance Week: "Quantum Computing in Insurance: Are We Ready?"</li>
+              <li>Contributor and interviewee for KPMG's insurance white paper.</li>
+            </ul>
+          </div>
+          <ul class="tags"><li>Strategy</li><li>PQC</li><li>QML</li></ul>
+          <p class="links"><a href="https://assets.kpmg.com/content/dam/kpmgsites/ch/pdf/insurance-insights-2026-quantum-computing.pdf.coredownload.inline.pdf">KPMG white paper</a></p>
+        </article>
+
+        <article class="project" data-tags="tooling quantum">
+          <div class="thumb" aria-hidden="true">Angular · d3</div>
+          <h3>Interactive reinsurance demo</h3>
+          <p class="badges"><span class="badge">Lead developer</span><span class="badge">2024–2026</span><span class="badge">Public</span></p>
+          <p>Angular 17 app: pick which risks to cede and compare against a precomputed quantum result. Built for the WEF case study.</p>
+          <ul class="tags"><li>Angular</li><li>NgRx</li><li>d3</li></ul>
+          <p class="links"><a href="https://axa-rev-research.github.io/quantum_reinsurance_demo_front_end/">Live demo</a></p>
+        </article>
+
+        <article class="project" data-tags="or tooling">
+          <div class="thumb" aria-hidden="true">SA · PT · greedy</div>
+          <h3>Reinsurance tower optimiser</h3>
+          <p class="badges"><span class="badge">Sole author</span><span class="badge">2026</span><span class="badge">Internal</span></p>
+          <p>Python package for multi-tower structures with layers, reinstatements and quota share. SA, parallel tempering, greedy and random search on Numba kernels, with a pre-registered 25-seed benchmark and permutation test.</p>
+          <ul class="tags"><li>Python</li><li>Numba</li><li>SQLAlchemy</li><li>pytest</li></ul>
+        </article>
+
+        <article class="project" data-tags="quantum or">
+          <div class="thumb" aria-hidden="true">QAOA vs GW vs MILP</div>
+          <h3>QAOA vs classical benchmark harness</h3>
+          <p class="badges"><span class="badge">Sole author</span><span class="badge">2025–2026</span></p>
+          <p>MaxCut via QAOA (statevector, MPS, CPLEX warm start), Goemans-Williamson, SA and exact MILP; runs logged to SQLite keyed by Weisfeiler-Lehman graph hashes. Plus a TSP formulations notebook.</p>
+          <ul class="tags"><li>Qiskit</li><li>cvxpy</li><li>CPLEX</li><li>Gurobi</li></ul>
+        </article>
+
+        <article class="project" data-tags="quantum">
+          <div class="thumb" aria-hidden="true">Dicke-subspace QAOA</div>
+          <h3>QAOA for insurance problems</h3>
+          <p class="badges"><span class="badge">Sole author</span><span class="badge">2026</span><span class="badge">In progress</span></p>
+          <p>QUBO → Ising → Dicke-subspace QAOA with an XY-ring mixer on a custom NumPy simulator, for XOL sub-layer selection and fraud-investigator allocation.</p>
+          <ul class="tags"><li>NumPy</li><li>QAOA</li></ul>
+        </article>
+
+        <article class="project" data-tags="or quantum">
+          <div class="thumb" aria-hidden="true">Knapsack × 8 solvers</div>
+          <h3>Knapsack solver collection</h3>
+          <p class="badges"><span class="badge">Sole author</span><span class="badge">2025</span></p>
+          <p>Greedy, DP, B&amp;B, LP, GA, SA, QAOA and simulated quantum annealing behind one comparison script.</p>
+          <ul class="tags"><li>Qiskit</li><li>PuLP</li><li>neal</li></ul>
+        </article>
+
+        <article class="project" data-tags="ml">
+          <div class="thumb" aria-hidden="true">MPS regressor</div>
+          <h3>Tensor-network regressor</h3>
+          <p class="badges"><span class="badge">Sole author</span><span class="badge">2026</span></p>
+          <p>PyTorch matrix-product-state regressor vs LightGBM on California Housing, with interpretability plots.</p>
+          <ul class="tags"><li>PyTorch</li><li>MPS</li></ul>
+        </article>
+      </div>
+      <button type="button" class="btn more" id="show-more" hidden>Show more</button>
+    </section>
+
+    <section id="writing" aria-labelledby="writing-title">
+      <h2 id="writing-title" class="sec">Publications &amp; talks</h2>
+      <div class="cols">
+        <div class="card">
+          <h3>Papers &amp; white papers</h3>
+          <ul class="list">
+            <li><a href="https://arxiv.org/abs/2504.16530">Modern Computational Methods in Reinsurance Optimization: From Simulated Annealing to Quantum Branch &amp; Bound</a> <span class="yr">2025 · arXiv · first author</span></li>
+            <li><a href="https://reports.weforum.org/docs/WEF_Embracing_the_Quantum_Economy_2024.pdf">WEF, <em>Embracing the Quantum Economy</em></a> <span class="yr">2024 · reinsurance case study</span></li>
+            <li><a href="https://assets.kpmg.com/content/dam/kpmgsites/ch/pdf/insurance-insights-2026-quantum-computing.pdf.coredownload.inline.pdf">KPMG, quantum computing for insurance</a> <span class="yr">2026 · contributor</span></li>
+            <li>Rydberg-atom quantum reservoir computing <span class="yr">2026 · QTML poster · co-author</span></li>
+            <li>Quantum machine learning: a critical review <span class="yr">2026 · in preparation · co-author</span></li>
+            <li>Research notes on quantum amplitude estimation for reserving (2023) and quantum security (2024) <span class="yr">internal</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Talks</h3>
+          <ul class="list">
+            <li>IEEE Quantum Week (QCE25): reinsurance optimisation &amp; quantum B&amp;B <span class="yr">2025</span></li>
+            <li>EIOPA Digital Finance Week: "Quantum Computing in Insurance: Are We Ready?" <span class="yr">2026</span></li>
+            <li>EPFL Q-Hackathon: sponsor introduction and challenge preview <span class="yr">2026</span></li>
+            <li>"Optimisation with a Quantum Computer: Beyond the Hype" <span class="yr">2024 · internal</span></li>
+            <li>Quantum computing awareness series for risk and security committees <span class="yr">2020–2026 · internal</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="sec">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">July 2024 – present · London</span>
+          <h3>Research Scientist · AXA Group Data, AI &amp; Innovation</h3>
+          <ul>
+            <li>Applied deterministic and stochastic optimisation to 3 catastrophe reinsurance allocation problems, giving 8-figure cost improvements across 3 insurance entities and cutting analysis time from days to minutes. Used by actuaries today.</li>
+            <li>Built a reinsurance UI so actuaries can understand the optimisation results.</li>
+            <li>135× speedup in genetic-algorithm optimisation for reserving.</li>
+            <li>Built a full-stack interactive web app to demo our quantum findings with the World Economic Forum; published on modern optimisation (arXiv 2504.16530).</li>
+            <li>Manages MSc interns comparing classical and quantum supervised, unsupervised and reinforcement learning.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">October 2020 – July 2024 · London</span>
+          <h3>Quantum Computing Lead · AXA Group Data, AI &amp; Innovation</h3>
+          <ul>
+            <li>Founded and led AXA's global quantum computing effort, assessing the maturity and potential of quantum technologies for insurance.</li>
+            <li>Found, built and tested insurance use cases on quantum hardware, mainly on AWS.</li>
+            <li>Member of quantum working groups at the IIF and the WEF; presented to executive leadership, industry panels and academic conferences.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">October 2018 – October 2020 · Bristol &amp; Paris</span>
+          <h3>IT Graduate · AXA Group Operations UK IT</h3>
+          <ul>
+            <li>Four rotations: penetration-test vulnerability analysis, Linux server administration and automation, and Power BI dashboards over automated pipelines of 100k+ row datasets.</li>
+            <li>Paris rotation launching AXA's quantum computing project, which led to the Quantum Computing Lead role.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">July 2018 – October 2018 · Edinburgh</span>
+          <h3>Junior Commercial Analyst · E-Fundamentals</h3>
+          <ul><li>Data extraction, analysis and visualisation for e-commerce pricing.</li></ul>
+        </li>
+      </ol>
+    </section>
+
+    <footer class="foot">
+      <p>© 2026 George Woodman · <a href="https://www.linkedin.com/in/george-woodman-621b7b150/">LinkedIn</a> · <a href="https://github.com/george-r-w">GitHub</a></p>
+    </footer>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
