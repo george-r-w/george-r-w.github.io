@@ -14,3 +14,5 @@ if (!calm && typed) {
   const tick = () => { typed.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, 45); };
   setTimeout(tick, 400);
 }
+
+document.getElementById('message-open').addEventListener('click', () => document.getElementById('message').showModal());

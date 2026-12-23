@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +65,9 @@
       <div class="cta">
         <a class="btn primary" href="#projects">See projects</a>
         <a class="btn" href="assets/docs/George_Woodman_CV.pdf">Download CV</a>
+        <button class="btn" type="button" id="message-open">Message me</button>
       </div>
+      <p class="sent" id="sent">Thanks, your message has been sent.</p>
       <ul class="social" aria-label="Profiles">
         <li><a href="https://www.linkedin.com/in/george-woodman-621b7b150/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
         <li><a href="https://github.com/george-r-w" aria-label="GitHub"><img src="https://cdn.simpleicons.org/github/c9d1d9" alt="" width="22" height="22"></a></li>
@@ -243,8 +245,26 @@
   </main>
 </div>
 
+<dialog class="card message" id="message" aria-labelledby="message-title">
+  <h2 id="message-title">Message me</h2>
+  <!-- Web3Forms emails this to me; the access key is public by design -->
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="c72a14c8-f18f-45b3-9340-eab8532ff4a7">
+    <input type="hidden" name="subject" value="New message from your website">
+    <input type="hidden" name="redirect" value="https://george-r-w.github.io/#sent">
+    <input type="checkbox" name="botcheck" hidden>
+    <label>Name <input name="name" autocomplete="name" required></label>
+    <label>Your email <input type="email" name="email" autocomplete="email" required></label>
+    <label>Message <textarea name="message" rows="5" required></textarea></label>
+    <div class="cta">
+      <button class="btn primary">Send</button>
+      <button class="btn" type="submit" formmethod="dialog" formnovalidate>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js" defer></script>
-<script src="site.js?v=3" defer></script>
+<script src="site.js?v=4" defer></script>
 </body>
 </html>
