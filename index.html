@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,16 +27,6 @@
   <!-- ===== Sidebar ===== -->
   <aside class="side" aria-label="Profile details">
     <img class="avatar" src="https://github.com/george-r-w.png?size=400" alt="George Woodman" width="180" height="180">
-
-    <div class="card">
-      <h2>Contact</h2>
-      <ul class="plain">
-        <li><a href="https://www.linkedin.com/in/george-woodman-621b7b150/">LinkedIn</a></li>
-        <li><a href="https://github.com/george-r-w">GitHub</a></li>
-        <li><a href="https://arxiv.org/abs/2504.16530">arXiv</a></li>
-      </ul>
-      <a class="btn primary block" href="assets/docs/George_Woodman_CV.pdf">Download CV</a>
-    </div>
 
     <div class="card" id="stack">
       <h2>Stack &amp; skills</h2>
@@ -89,10 +79,9 @@
       <div class="grid">
 
         <article class="project">
-          <!-- media slot: swap the div for <img class="media" src="assets/img/NAME.png" alt="..."> or an <iframe class="media"> -->
-          <div class="media" aria-hidden="true">QUBO → SA → B&amp;B</div>
+          <img class="media paper" src="assets/img/reinsurance-paper.png" alt="First page of the arXiv paper on reinsurance optimisation" loading="lazy">
           <h3>Reinsurance optimisation: from quantum annealing to quantum branch &amp; bound</h3>
-          <p class="badges"><span class="badge">First author</span><span class="badge">2022–2026</span><span class="badge">With Accenture &amp; Amazon Quantum Solutions Lab</span></p>
+          <p class="badges"><span class="badge">First author</span><span class="badge">2022–2026</span><span class="badge">With Amazon Quantum Solutions Lab</span></p>
           <p>Choosing catastrophe excess-of-loss layers to maximise expected profit within tail-risk limits, scoring every candidate against tens of thousands of simulated catastrophe years.</p>
           <div class="impact">
             <span class="label">Impact</span>
@@ -115,7 +104,7 @@
         </article>
 
         <article class="project">
-          <div class="media" aria-hidden="true">NSGA-II · Pareto front</div>
+          <img class="media" src="assets/img/efficient-frontier.svg" alt="Illustrative efficient frontier: return against risk, with dominated solutions below the curve" loading="lazy">
           <h3>Multi-objective reserve cession optimisation</h3>
           <p class="badges"><span class="badge">Sole developer</span><span class="badge">2026</span><span class="badge">Internal</span></p>
           <p>Choosing a cession share per line of business, trading internal rate of return against volatility and solvency capital. The R model was too slow to explore the trade-off.</p>
@@ -151,7 +140,7 @@
         </article>
 
         <article class="project">
-          <div class="media" aria-hidden="true">EPFL × AXA × Quobly</div>
+          <img class="media logo" src="assets/img/qpfl-hackathon-logo.png" alt="QPFL, the EPFL Quantum Hackathon logo" loading="lazy">
           <h3>EPFL Quantum Hackathon 2026: AXA × Quobly challenge</h3>
           <p class="badges"><span class="badge">Challenge author, mentor, judge</span><span class="badge">2026</span><span class="badge">Public</span></p>
           <p>Teams formulated insurance optimisation problems as QUBOs, solved them with gate-based algorithms and benchmarked against classical solvers.</p>
@@ -188,22 +177,22 @@
         <div class="card">
           <h3>Papers &amp; white papers</h3>
           <ul class="list">
+            <li>Quantum machine learning: a critical review <span class="yr">2026 · in preparation · co-author</span></li>
+            <li>Rydberg-atom quantum reservoir computing <span class="yr">2026 · QTML poster · co-author</span></li>
+            <li><a href="https://assets.kpmg.com/content/dam/kpmgsites/ch/pdf/insurance-insights-2026-quantum-computing.pdf.coredownload.inline.pdf">KPMG, quantum computing for insurance</a> <span class="yr">2026 · contributor</span></li>
             <li><a href="https://arxiv.org/abs/2504.16530">Modern Computational Methods in Reinsurance Optimization: From Simulated Annealing to Quantum Branch &amp; Bound</a> <span class="yr">2025 · arXiv · first author</span></li>
             <li><a href="https://reports.weforum.org/docs/WEF_Embracing_the_Quantum_Economy_2024.pdf">WEF, <em>Embracing the Quantum Economy</em></a> <span class="yr">2024 · reinsurance case study</span></li>
-            <li><a href="https://assets.kpmg.com/content/dam/kpmgsites/ch/pdf/insurance-insights-2026-quantum-computing.pdf.coredownload.inline.pdf">KPMG, quantum computing for insurance</a> <span class="yr">2026 · contributor</span></li>
-            <li>Rydberg-atom quantum reservoir computing <span class="yr">2026 · QTML poster · co-author</span></li>
-            <li>Quantum machine learning: a critical review <span class="yr">2026 · in preparation · co-author</span></li>
             <li>Research notes on quantum amplitude estimation for reserving (2023) and quantum security (2024) <span class="yr">internal</span></li>
           </ul>
         </div>
         <div class="card">
           <h3>Talks</h3>
           <ul class="list">
-            <li>IEEE Quantum Week (QCE25): reinsurance optimisation &amp; quantum B&amp;B <span class="yr">2025</span></li>
             <li>EIOPA Digital Finance Week: "Quantum Computing in Insurance: Are We Ready?" <span class="yr">2026</span></li>
             <li>EPFL Q-Hackathon: sponsor introduction and challenge preview <span class="yr">2026</span></li>
-            <li>"Optimisation with a Quantum Computer: Beyond the Hype" <span class="yr">2024 · internal</span></li>
             <li>Quantum computing awareness series for risk and security committees <span class="yr">2020–2026 · internal</span></li>
+            <li>IEEE Quantum Week (QCE25): reinsurance optimisation &amp; quantum B&amp;B <span class="yr">2025</span></li>
+            <li>"Optimisation with a Quantum Computer: Beyond the Hype" <span class="yr">2024 · internal</span></li>
           </ul>
         </div>
       </div>
@@ -249,7 +238,7 @@
     </section>
 
     <footer class="foot">
-      <p>© 2026 George Woodman · <a href="https://www.linkedin.com/in/george-woodman-621b7b150/">LinkedIn</a> · <a href="https://github.com/george-r-w">GitHub</a></p>
+      <p>© 2026 George Woodman</p>
     </footer>
   </main>
 </div>
