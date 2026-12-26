@@ -74,6 +74,8 @@ img.avatar { display: block; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
 .lede { color: var(--muted); font-size: 1.05rem; max-width: 65ch; margin: 0 0 1.5rem; }
+.lede:has(+ .lede) { margin-bottom: .9rem; }
+.lede strong { color: var(--text); font-weight: 600; }
 .cta { display: flex; flex-wrap: wrap; gap: .6rem; }
 .social { display: flex; gap: 1rem; list-style: none; padding: 0; margin: 1.25rem 0 0; }
 .social a { color: #c9d1d9; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); }
