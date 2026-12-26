@@ -36,10 +36,17 @@ a { color: var(--accent); text-underline-offset: 3px; }
 }
 .pill a { color: var(--muted); text-decoration: none; font-size: .85rem; padding: .35rem .85rem; border-radius: 999px; white-space: nowrap; }
 .pill a:hover, .pill a.active { color: var(--text); background: rgba(143, 44, 58, .12); }
+/* phones: tighter items so all five fit; they wrap rather than scroll out of sight */
+@media (max-width: 480px) {
+  .pill { flex-wrap: wrap; justify-content: center; gap: 0; max-width: calc(100% - 1rem); border-radius: 1.6rem; }
+  .pill a { font-size: .8rem; padding: .6rem .35rem; }
+}
+@media (max-width: 350px) { html { scroll-padding-top: 120px; } } /* menu takes two rows */
 
 /* two-column layout */
-.layout { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; max-width: 1200px; margin: 2rem auto; padding: 0 1.25rem; align-items: start; }
-@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .side { order: 2; } }
+.layout { display: grid; grid-template-columns: 300px 1fr; column-gap: 2rem; max-width: 1200px; margin: 2rem auto; padding: 0 1.25rem; align-items: start; }
+.side { grid-row: 1 / span 2; }
+.content, .foot { grid-column: 2; min-width: 0; }
 
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; backdrop-filter: blur(6px); }
 .card h2 { font-size: 1rem; margin: 0 0 .75rem; }
@@ -53,6 +60,18 @@ a { color: var(--accent); text-underline-offset: 3px; }
   object-fit: cover;
 }
 img.avatar { display: block; }
+
+/* one column: photo, main content, skills, education, footer */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .side { display: contents; }
+  .content, .foot { grid-column: 1; }
+  .avatar { width: 120px; height: 120px; margin: 0 0 .5rem; }
+  .content { order: 1; }
+  #stack { order: 2; }
+  #education { order: 3; }
+  .foot { order: 4; }
+}
 .plain { list-style: none; padding: 0; margin: 0 0 1rem; }
 .plain li { padding: .3rem 0; }
 .plain span { display: block; font-size: .85rem; }
